@@ -16,6 +16,12 @@ Gamification (points, streaks) and an admin panel (resource/category/phrase mana
 
 ---
 
+## Architecture
+
+<img width="1282" height="960" alt="CampusCare Diagrama de Arquitectura drawio" src="https://github.com/user-attachments/assets/c2aff3b7-ad4e-4c25-bdc7-b50179207af7" />
+
+---
+
 ## The AI recommendation pipeline
 
 This is the core technical piece of the project: a **Retrieval-Augmented Generation (RAG)** pattern, split into two distinct AI roles that each do what they're best at.

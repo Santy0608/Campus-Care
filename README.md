@@ -6,6 +6,8 @@ Built as the final project for a NoSQL Databases course. I owned the entire back
 
 > "This should be in production." — Course instructor, after the final demo.
 
+<img width="1365" height="875" alt="GIF Flujo de IA" src="https://github.com/user-attachments/assets/a6e46d22-6bb2-4c62-9ab3-a631b443506f" />
+
 ---
 
 ## What it does
@@ -77,10 +79,41 @@ A few problems worth calling out, beyond just "connect API A to API B":
 
 ---
 
-## Screens
+## API & Backend Walkthrough (Captures)
 
-- **Student:** self-evaluation form, progress dashboard, emotional diary, AI-recommended resources, practical exercises, support lines.
-- **Admin:** resource/category/phrase CRUD, user management, trend dashboard.
+### Authentication & Role-Based Access Control
+
+- **Authentication (`POST /login`):** Authenticates user credentials and returns a session/JWT token for subsequent requests.
+    <img width="1373" height="640" alt="Login" src="https://github.com/user-attachments/assets/1f89f863-0a61-4858-8873-e2dcc24c77f8" />
+
+- **Authorized Resource Creation (`POST /api/recursos/agregar-recurso`):** Creates a wellness resource (`201 Created`) with category and resource type metadata.
+    <img width="1381" height="835" alt="Agregar Recurso" src="https://github.com/user-attachments/assets/0cb83fa0-f1cb-463e-a113-08e428259a93" />
+
+- **Role Enforcement (`403 Forbidden`):** Rejects unauthorized requests when a student token attempts a restricted operation (`Agregar Recurso desde el rol estudiante.png`) or when business/access rules block duplicate same-day self-evaluation submission (`Guardar Autoevaluacion el mismo dia.png`).
+    <img width="1387" height="587" alt="Agregar Recurso desde el rol estudiante" src="https://github.com/user-attachments/assets/5cc94d0d-f1ab-40ad-93af-4d4c97eb585b" />
+
+    <img width="1386" height="691" alt="Guardar Autoevaluacion el mismo dia" src="https://github.com/user-attachments/assets/600bc397-c752-456e-9750-306171a5992f" />
+
+### Self-Evaluation, Diary & Scoped Queries
+
+- **Self-Evaluation Submission (`POST /api/autoevaluaciones/guardar-autoevaluacion`):** Records metric scores (`ESTRES`, `ANSIEDAD`, `SUENO`, `ANIMO`, `RELACIONES`, `MOTIVACION`) and returns points/score feedback (`201 Created`).
+    <img width="1371" height="872" alt="Guardar Autoevaluacioin" src="https://github.com/user-attachments/assets/d3b78ee9-0bac-47fe-a17f-b69c1d4b411a" />
+
+- **Emotional Diary Creation (`POST /api/diarios/agregar-diario`):** Persists a free-text diary entry (`201 Created`) linked to the student ID with a timestamp.
+    <img width="1372" height="661" alt="Agregar Diario" src="https://github.com/user-attachments/assets/5b292e95-172f-46c2-949a-0475942532ee" />
+
+- **User-Scoped Diary Retrieval (`GET /api/diarios/mis-diarios`):** Returns diary entries scoped to the authenticated student (`200 OK`).
+    <img width="1382" height="706" alt="Mis Diarios" src="https://github.com/user-attachments/assets/30cf1824-9093-4af2-bac1-a03846a71a25" />
+
+### Vector Embeddings & AI Recommendations
+
+- **Stored Resource Embedding (`MongoDB`):** Shows a wellness resource document in MongoDB with its generated `embedding` vector array.
+    <img width="892" height="776" alt="Embedding Recurso" src="https://github.com/user-attachments/assets/7bcf9310-8509-48ca-ab7d-e286424b5c6d" />
+
+- **Recommendation Endpoint (`GET /api/autoevaluaciones/{autoevaluacionId}/recomendaciones`):** Endpoint setup and live AI recommendation response (`200 OK`) containing personalized reasoning referencing both diary details and self-evaluation metrics.
+    <img width="1367" height="862" alt="Recomendaciion con IA" src="https://github.com/user-attachments/assets/94cb9494-26a6-43ed-860a-57fbe2ad3585" />
+
+    <img width="1377" height="637" alt="Segunda recomendacion con IA" src="https://github.com/user-attachments/assets/dd66d0da-9e28-43d1-824e-a2c1ce5ac8f8" />
 
 ---
 
